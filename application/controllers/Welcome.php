@@ -20,6 +20,20 @@ class Welcome extends CI_Controller {
 	 */
 	public function index()
 	{
-		$this->load->view('welcome_message');
+		$packages = $this->db
+			->where('is_active', 1)
+			->order_by('harga', 'ASC')
+			->get('rental_packages')
+			->result_array();
+
+		$data['packages'] = [];
+		foreach ($packages as $package) {
+			if (!isset($data['packages'][$package['tipe_konsol']])) {
+				$data['packages'][$package['tipe_konsol']] = $package;
+			}
+		}
+
+		$data['title'] = 'Joyverse — Waktunya Main';
+		$this->load->view('landing', $data);
 	}
 }
