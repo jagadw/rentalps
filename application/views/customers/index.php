@@ -5,7 +5,7 @@
 ?>
 <div class="card">
   <div class="card-header d-flex justify-content-between">
-    <h3 class="mb-0">Data Pelanggan UMKM</h3>
+    <h3 class="mb-0">Data Pelanggan</h3>
     <button class="btn btn-sm btn-primary" data-toggle="modal" data-target="#modalCust">+ Tambah Pelanggan</button>
   </div>
   <div class="table-responsive">

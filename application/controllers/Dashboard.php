@@ -15,7 +15,7 @@ class Dashboard extends CI_Controller
 
     public function index()
     {
-        $data['title'] = 'Dashboard Analitik';
+        $data['title'] = 'Dashboard';
         $data['kpi'] = $this->Rental_model->get_dashboard_kpi();
         $data['chart_rev'] = $this->Rental_model->get_revenue_chart_7days();
         $data['console_util'] = $this->Rental_model->get_console_utilization();

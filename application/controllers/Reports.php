@@ -24,7 +24,7 @@ class Reports extends CI_Controller
         $start = $this->_valid_date($this->input->get('start_date', TRUE), date('Y-m-01'));
         $end = $this->_valid_date($this->input->get('end_date', TRUE), date('Y-m-d'));
 
-        $data['title'] = 'Laporan Keuangan UMKM';
+        $data['title'] = 'Laporan Keuangan';
         $data['start_date'] = $start;
         $data['end_date'] = $end;
         $data['rentals'] = $this->Rental_model->get_all_rentals(null, $start, $end);

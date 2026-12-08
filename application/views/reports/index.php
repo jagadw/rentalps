@@ -7,7 +7,7 @@
 ?>
 <div class="card">
   <div class="card-header d-flex justify-content-between align-items-center">
-    <h3 class="mb-0">Laporan Keuangan & Transaksi UMKM</h3>
+    <h3 class="mb-0">Laporan Keuangan & Transaksi</h3>
     <a href="<?= site_url('reports/export_csv?start_date='.$start_date.'&end_date='.$end_date) ?>" class="btn btn-sm btn-success">Ekspor CSV</a>
   </div>
   <div class="card-body">
