@@ -1,8 +1,8 @@
-<nav class="sidenav navbar navbar-vertical fixed-left navbar-expand-xs navbar-light bg-white" id="sidenav-main">
+<nav class="sidenav navbar navbar-vertical fixed-left navbar-expand-xs navbar-dark" id="sidenav-main">
   <div class="scrollbar-inner">
     <div class="sidenav-header align-items-center">
       <a class="navbar-brand" href="<?= site_url('dashboard') ?>">
-        <span class="font-weight-bold text-primary"><i class="fas fa-gamepad mr-2"></i>Joyverse</span>
+        <span class="font-weight-bold text-white"><i class="fas fa-gamepad mr-2"></i>Joyverse</span>
       </a>
     </div>
     <div class="navbar-inner">
