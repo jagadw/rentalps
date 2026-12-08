@@ -74,4 +74,26 @@ class Rental_model extends CI_Model
         $this->db->order_by('rentals.id', 'DESC');
         return $this->db->get()->result_array();
     }
+
+    public function generate_kode_transaksi()
+    {
+        $prefix = 'TRX-' . date('Y-m-d') . '-';
+        $row = $this->db->select('kode_transaksi')
+            ->like('kode_transaksi', $prefix, 'after')
+            ->order_by('kode_transaksi', 'DESC')
+            ->limit(1)
+            ->get('rentals')
+            ->row_array();
+
+        $next = 1;
+        if ($row && isset($row['kode_transaksi'])) {
+            $parts = explode('-', $row['kode_transaksi']);
+            $last_num = (int)end($parts);
+            if ($last_num > 0) {
+                $next = $last_num + 1;
+            }
+        }
+
+        return $prefix . str_pad((string)$next, 4, '0', STR_PAD_LEFT);
+    }
 }

@@ -63,7 +63,7 @@ class Rentals extends CI_Controller
 
         $now = date('Y-m-d H:i:s');
         $estimasi = date('Y-m-d H:i:s', strtotime("+{$pkg['durasi_jam']} hours"));
-        $kode = 'TRX-' . date('Ymd-His') . '-' . strtoupper(bin2hex(random_bytes(2)));
+        $kode = $this->Rental_model->generate_kode_transaksi();
 
         $this->db->trans_start();
         $this->db->insert('rentals', [
@@ -132,6 +132,53 @@ class Rentals extends CI_Controller
         }
 
         $this->session->set_flashdata('success', "Check-out selesai. Total bayar: " . format_rupiah($total_bayar));
+        redirect('rentals');
+    }
+
+    public function extend($id = NULL)
+    {
+        if ($this->input->method() !== 'post' || !$id) {
+            redirect('rentals');
+        }
+
+        $this->form_validation->set_rules('tambah_jam', 'Tambah Durasi', 'required|integer|greater_than[0]|less_than_equal_to[24]');
+        if ($this->form_validation->run() == FALSE) {
+            $this->session->set_flashdata('error', strip_tags(validation_errors(' ', ' ')));
+            redirect('rentals');
+        }
+
+        $rental = $this->db->get_where('rentals', ['id' => (int)$id])->row_array();
+        if (!$rental || $rental['status_sewa'] !== 'Berjalan') {
+            $this->session->set_flashdata('error', 'Transaksi tidak ditemukan atau sudah selesai.');
+            redirect('rentals');
+        }
+
+        $tambah_jam = (int)$this->input->post('tambah_jam');
+        $pkg = $this->db->get_where('rental_packages', ['id' => $rental['package_id']])->row_array();
+        $tarif_per_jam = $pkg ? (float)$pkg['denda_per_jam'] : 0.0;
+        if ($tarif_per_jam <= 0 && $pkg && (int)$pkg['durasi_jam'] > 0) {
+            $tarif_per_jam = (float)$pkg['harga'] / (int)$pkg['durasi_jam'];
+        }
+
+        $biaya_tambahan = $tambah_jam * $tarif_per_jam;
+        $estimasi_baru = date('Y-m-d H:i:s', strtotime($rental['waktu_selesai_estimasi'] . " +{$tambah_jam} hours"));
+        $durasi_baru = (int)$rental['durasi_paket_jam'] + $tambah_jam;
+        $harga_paket_baru = (float)$rental['total_harga_paket'] + $biaya_tambahan;
+        $total_bayar_baru = (float)$rental['total_bayar'] + $biaya_tambahan;
+
+        $catatan_lama = trim((string)($rental['catatan'] ?? ''));
+        $catatan_tambahan = "+{$tambah_jam} jam";
+        $catatan_baru = $catatan_lama !== '' ? "{$catatan_lama}; {$catatan_tambahan}" : $catatan_tambahan;
+
+        $this->db->update('rentals', [
+            'waktu_selesai_estimasi' => $estimasi_baru,
+            'durasi_paket_jam'       => $durasi_baru,
+            'total_harga_paket'      => $harga_paket_baru,
+            'total_bayar'            => $total_bayar_baru,
+            'catatan'                => $catatan_baru
+        ], ['id' => (int)$id]);
+
+        $this->session->set_flashdata('success', "Durasi {$rental['kode_transaksi']} ditambah {$tambah_jam} jam (" . format_rupiah($biaya_tambahan) . ").");
         redirect('rentals');
     }
 }
