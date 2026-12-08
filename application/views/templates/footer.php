@@ -1,8 +1,8 @@
   <footer class="footer pt-4">
     <div class="row align-items-center justify-content-lg-between">
-      <div class="col-lg-12 text-center text-muted text-sm">
+      <!-- <div class="col-lg-12 text-center text-muted text-sm">
         &copy; <?= date('Y') ?> Joyverse
-      </div>
+      </div> -->
     </div>
   </footer>
 </div>
