@@ -11,7 +11,7 @@ CREATE TABLE `roles` (
 INSERT INTO `roles` (`id`, `role_name`, `description`) VALUES
 (1, 'Administrator', 'Mengelola seluruh konfigurasi sistem, RBAC, master data, transaksi, dan laporan.'),
 (2, 'Kasir / Operator', 'Mengelola data pelanggan serta transaksi penyewaan dan pengembalian harian.'),
-(3, 'Pemilik / Pimpinan', 'Memantau dashboard analitik performa UMKM dan laporan keuangan.');
+(3, 'Pemilik / Pimpinan', 'Memantau dashboard performa UMKM dan laporan keuangan.');
 
 CREATE TABLE `users` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -27,9 +27,9 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `users` (`id`, `role_id`, `name`, `email`, `password`, `is_active`, `created_at`) VALUES
-(1, 1, 'Budi Santoso (Admin)', 'admin@psrent.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:00:00'),
-(2, 2, 'Rina Wijaya (Kasir)', 'kasir@psrent.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:05:00'),
-(3, 3, 'Hendra Pratama (Owner)', 'owner@psrent.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:10:00');
+(1, 1, 'Ayu Cantika', 'admin@gmail.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:00:00'),
+(2, 2, 'Ketut Garing', 'kasir@gmail.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:05:00'),
+(3, 3, 'Icibos', 'owner@gmail.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:10:00');
 
 CREATE TABLE `menus` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -154,8 +154,8 @@ CREATE TABLE `rentals` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `rentals` (`kode_transaksi`, `user_id`, `customer_id`, `unit_id`, `package_id`, `waktu_mulai`, `waktu_selesai_estimasi`, `waktu_kembali_aktual`, `durasi_paket_jam`, `extra_jam`, `total_harga_paket`, `total_denda`, `total_bayar`, `metode_bayar`, `status_sewa`, `catatan`) VALUES
-('TRX-20261205-001', 2, 1, 3, 4, '2026-12-05 14:00:00', '2026-12-05 17:00:00', '2026-12-05 17:00:00', 3, 0, 27000.00, 0.00, 27000.00, 'QRIS', 'Selesai', 'Tepat waktu'),
-('TRX-20261205-002', 2, 2, 5, 6, '2026-12-05 19:00:00', '2026-12-06 00:00:00', '2026-12-06 01:00:00', 5, 1, 75000.00, 18000.00, 93000.00, 'Tunai', 'Selesai', 'Tambah 1 jam malam'),
-('TRX-20261206-001', 2, 3, 1, 2, '2026-12-06 16:00:00', '2026-12-06 19:00:00', '2026-12-06 19:00:00', 3, 0, 15000.00, 0.00, 15000.00, 'Tunai', 'Selesai', NULL),
-('TRX-20261207-001', 2, 4, 2, 4, '2026-12-07 09:00:00', '2026-12-07 12:00:00', NULL, 3, 0, 27000.00, 0.00, 27000.00, 'QRIS', 'Berjalan', 'Main berdua'),
-('TRX-20261207-002', 1, 1, 4, 5, '2026-12-07 09:15:00', '2026-12-07 10:15:00', NULL, 1, 0, 18000.00, 0.00, 18000.00, 'Tunai', 'Berjalan', NULL);
+('TRX-20261205001', 2, 1, 3, 4, '2026-12-05 14:00:00', '2026-12-05 17:00:00', '2026-12-05 17:00:00', 3, 0, 27000.00, 0.00, 27000.00, 'QRIS', 'Selesai', 'Tepat waktu'),
+('TRX-20261205002', 2, 2, 5, 6, '2026-12-05 19:00:00', '2026-12-06 00:00:00', '2026-12-06 01:00:00', 5, 1, 75000.00, 18000.00, 93000.00, 'Tunai', 'Selesai', 'Tambah 1 jam malam'),
+('TRX-20261206001', 2, 3, 1, 2, '2026-12-06 16:00:00', '2026-12-06 19:00:00', '2026-12-06 19:00:00', 3, 0, 15000.00, 0.00, 15000.00, 'Tunai', 'Selesai', NULL),
+('TRX-20261207001', 2, 4, 2, 4, '2026-12-07 09:00:00', '2026-12-07 12:00:00', NULL, 3, 0, 27000.00, 0.00, 27000.00, 'QRIS', 'Berjalan', 'Main berdua'),
+('TRX-20261207002', 1, 1, 4, 5, '2026-12-07 09:15:00', '2026-12-07 10:15:00', NULL, 1, 0, 18000.00, 0.00, 18000.00, 'Tunai', 'Berjalan', NULL);

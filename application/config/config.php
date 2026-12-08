@@ -330,7 +330,7 @@ $config['cache_query_string'] = FALSE;
 | https://codeigniter.com/userguide3/libraries/encryption.html
 |
 */
-$config['encryption_key'] = 'PSRentUMKM_CI3_2026';
+$config['encryption_key'] = 'Joyverse_2026';
 
 /*
 |--------------------------------------------------------------------------
