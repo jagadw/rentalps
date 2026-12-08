@@ -3,22 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131510">
   <title>Login - Joyverse</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/argon-dashboard@1.2.0/assets/css/argon.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="<?= base_url('assets/css/fonts.css') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/css/fontawesome.min.css') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/css/argon.css') ?>">
+  <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
 </head>
-<body class="bg-default">
+<body class="auth-page">
   <div class="main-content">
-    <div class="header bg-gradient-primary py-7 py-lg-8">
+    <div class="auth-hero">
       <div class="container text-center">
-        <h1 class="text-white"><i class="fas fa-gamepad mr-2"></i>Joyverse</h1>
-        <p class="text-lead text-light">Sistem Informasi Manajemen Penyewaan PlayStation Berbasis RBAC</p>
+        <h1><i class="fas fa-gamepad mr-2 brand-icon"></i>Joyverse</h1>
+        <p class="text-lead mb-0">Silakan masuk ke akun Anda!</p>
       </div>
     </div>
-    <div class="container mt--7 pb-5">
+    <div class="container mt--6 pb-5">
       <div class="row justify-content-center">
         <div class="col-lg-5 col-md-7">
-          <div class="card bg-secondary border-0 mb-0">
+          <div class="card auth-card mb-3">
             <div class="card-body px-lg-5 py-lg-5">
               <div class="text-center text-muted mb-4"><small>Masuk dengan akun terdaftar</small></div>
               <?php if ($this->session->flashdata('error')): ?>
@@ -40,9 +43,13 @@
               </form>
             </div>
           </div>
+          <div class="text-center">
+            <a href="<?= site_url() ?>" class="auth-back-link">&lt; Kembali ke Beranda</a>
+          </div>
         </div>
       </div>
     </div>
   </div>
+  <script src="<?= base_url('assets/js/app.js') ?>"></script>
 </body>
 </html>
