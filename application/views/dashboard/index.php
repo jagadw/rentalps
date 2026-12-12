@@ -21,13 +21,13 @@
   <div class="col-xl-3 col-md-6">
     <div class="card card-stats"><div class="card-body">
       <div class="row"><div class="col"><h5 class="card-title text-uppercase text-muted mb-0">Sedang Bermain</h5>
-      <span class="h2 font-weight-bold mb-0"><?= $kpi['active_rentals'] ?> Unit</span></div></div>
+      <span class="h2 font-weight-bold mb-0"><?= (int)$kpi['active_rentals'] ?> Unit</span></div></div>
     </div></div>
   </div>
   <div class="col-xl-3 col-md-6">
     <div class="card card-stats"><div class="card-body">
       <div class="row"><div class="col"><h5 class="card-title text-uppercase text-muted mb-0">Unit Tersedia</h5>
-      <span class="h2 font-weight-bold mb-0"><?= $kpi['available_units'] ?> / <?= $kpi['total_units'] ?></span></div></div>
+      <span class="h2 font-weight-bold mb-0"><?= (int)$kpi['available_units'] ?> / <?= (int)$kpi['total_units'] ?></span></div></div>
     </div></div>
   </div>
 </div>
@@ -42,9 +42,9 @@
           <tbody>
             <?php foreach ($active_list as $r): ?>
             <tr>
-              <td><?= $r['kode_transaksi'] ?></td>
-              <td><span class="badge badge-info"><?= $r['kode_unit'] ?></span></td>
-              <td><?= $r['nama_pelanggan'] ?></td>
+              <td><?= html_escape($r['kode_transaksi']) ?></td>
+              <td><span class="badge badge-info"><?= html_escape($r['kode_unit']) ?></span></td>
+              <td><?= html_escape($r['nama_pelanggan']) ?></td>
               <td><?= date('H:i', strtotime($r['waktu_selesai_estimasi'])) ?> WITA</td>
               <td><?= format_rupiah($r['total_bayar']) ?></td>
             </tr>
@@ -61,7 +61,7 @@
         <?php foreach ($console_util as $c): ?>
         <div class="mb-3">
           <div class="d-flex justify-content-between">
-            <strong><?= $c['tipe_konsol'] ?></strong>
+            <strong><?= html_escape($c['tipe_konsol']) ?></strong>
             <span><?= $c['jumlah_sewa'] ?>x Sewa (<?= format_rupiah($c['pendapatan']) ?>)</span>
           </div>
         </div>

@@ -76,7 +76,7 @@ class Roles extends CI_Controller
 
     public function delete($id = NULL)
     {
-        if (!$id) {
+        if ($this->input->method() !== 'post' || !$id) {
             redirect('roles');
         }
 

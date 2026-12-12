@@ -14,13 +14,16 @@
       <tbody>
         <?php foreach ($customers as $c): ?>
         <tr>
-          <td><strong><?= $c['nama_pelanggan'] ?></strong></td>
-          <td><?= $c['no_hp'] ?></td>
-          <td><?= $c['nik_jaminan'] ?></td>
-          <td><?= $c['alamat'] ?></td>
+          <td><strong><?= html_escape($c['nama_pelanggan']) ?></strong></td>
+          <td><?= html_escape($c['no_hp']) ?></td>
+          <td><?= html_escape($c['nik_jaminan'] ?? '') ?></td>
+          <td><?= html_escape($c['alamat'] ?? '') ?></td>
           <td>
             <button type="button" class="btn btn-sm btn-outline-primary btn-edit-cust" title="Edit" aria-label="Edit" data-toggle="modal" data-target="#modalEditCust" data-action="<?= site_url('customers/update/'.$c['id']) ?>" data-nama="<?= htmlspecialchars((string)$c['nama_pelanggan'], ENT_QUOTES, 'UTF-8') ?>" data-hp="<?= htmlspecialchars((string)$c['no_hp'], ENT_QUOTES, 'UTF-8') ?>" data-nik="<?= htmlspecialchars((string)($c['nik_jaminan'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-alamat="<?= htmlspecialchars((string)($c['alamat'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><i class="fas fa-edit"></i></button>
-            <a href="<?= site_url('customers/delete/'.$c['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus" onclick="return confirm('Hapus data pelanggan ini?')"><i class="fas fa-trash"></i></a>
+            <form method="post" action="<?= site_url('customers/delete/'.$c['id']) ?>" class="d-inline" onsubmit="return confirm('Hapus data pelanggan ini?')">
+              <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
+              <button type="submit" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus"><i class="fas fa-trash"></i></button>
+            </form>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -30,6 +33,7 @@
 </div>
 <div class="modal fade" id="modalCust"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('customers/store') ?>">
+    <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
     <div class="modal-header"><h5 class="modal-title">Tambah Pelanggan</h5></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Pelanggan</label><input type="text" name="nama_pelanggan" class="form-control" required></div>
@@ -42,6 +46,7 @@
 </div></div></div>
 <div class="modal fade" id="modalEditCust"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formEditCust" action="">
+    <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
     <div class="modal-header"><h5 class="modal-title">Edit Pelanggan</h5></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Pelanggan</label><input type="text" name="nama_pelanggan" id="editCustNama" class="form-control" required></div>

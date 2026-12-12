@@ -31,6 +31,7 @@
                 <div class="alert alert-danger text-sm"><?= validation_errors() ?></div>
               <?php endif; ?>
               <form method="post" action="<?= site_url('auth') ?>">
+                <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
                 <div class="form-group mb-3">
                   <input class="form-control" name="email" placeholder="Email" type="email" required>
                 </div>

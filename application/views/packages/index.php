@@ -14,14 +14,17 @@
       <tbody>
         <?php foreach ($packages as $p): ?>
         <tr>
-          <td><strong><?= $p['nama_paket'] ?></strong></td>
-          <td><?= $p['tipe_konsol'] ?></td>
-          <td><?= $p['durasi_jam'] ?> Jam</td>
+          <td><strong><?= html_escape($p['nama_paket']) ?></strong></td>
+          <td><?= html_escape($p['tipe_konsol']) ?></td>
+          <td><?= (int)$p['durasi_jam'] ?> Jam</td>
           <td><?= format_rupiah($p['harga']) ?></td>
           <td><?= $p['is_active'] ? '<span class="badge badge-success">Aktif</span>' : '<span class="badge badge-danger">Nonaktif</span>' ?></td>
           <td>
             <button type="button" class="btn btn-sm btn-outline-primary btn-edit-pkg" title="Edit" aria-label="Edit" data-toggle="modal" data-target="#modalEditPkg" data-action="<?= site_url('packages/update/'.$p['id']) ?>" data-nama="<?= htmlspecialchars((string)$p['nama_paket'], ENT_QUOTES, 'UTF-8') ?>" data-konsol="<?= htmlspecialchars((string)$p['tipe_konsol'], ENT_QUOTES, 'UTF-8') ?>" data-durasi="<?= (int)$p['durasi_jam'] ?>" data-harga="<?= (float)$p['harga'] ?>" data-active="<?= (int)$p['is_active'] ?>"><i class="fas fa-edit"></i></button>
-            <a href="<?= site_url('packages/delete/'.$p['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus" onclick="return confirm('Hapus paket ini?')"><i class="fas fa-trash"></i></a>
+            <form method="post" action="<?= site_url('packages/delete/'.$p['id']) ?>" class="d-inline" onsubmit="return confirm('Hapus paket ini?')">
+              <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
+              <button type="submit" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus"><i class="fas fa-trash"></i></button>
+            </form>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -31,6 +34,7 @@
 </div>
 <div class="modal fade" id="modalPkg"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('packages/store') ?>">
+    <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
     <div class="modal-header"><h5 class="modal-title">Tambah Paket Tarif</h5></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Paket</label><input type="text" name="nama_paket" class="form-control" required></div>
@@ -43,6 +47,7 @@
 </div></div></div>
 <div class="modal fade" id="modalEditPkg"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formEditPkg" action="">
+    <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
     <div class="modal-header"><h5 class="modal-title">Edit Paket Tarif</h5></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Paket</label><input type="text" name="nama_paket" id="editPkgNama" class="form-control" required></div>

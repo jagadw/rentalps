@@ -96,7 +96,7 @@ class Rentals extends CI_Controller
 
     public function checkout($id = NULL)
     {
-        if (!$id) {
+        if ($this->input->method() !== 'post' || !$id) {
             redirect('rentals');
         }
 

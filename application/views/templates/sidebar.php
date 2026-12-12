@@ -12,8 +12,8 @@
           <?php foreach ($menus as $m): ?>
           <li class="nav-item">
             <a class="nav-link <?= ($seg == $m['url']) ? 'active font-weight-bold' : '' ?>" href="<?= site_url($m['url']) ?>">
-              <i class="<?= $m['icon'] ?>"></i>
-              <span class="nav-link-text"><?= $m['title'] ?></span>
+              <i class="<?= html_escape($m['icon']) ?>"></i>
+              <span class="nav-link-text"><?= html_escape($m['title']) ?></span>
             </a>
           </li>
           <?php endforeach; ?>

@@ -47,9 +47,28 @@ class Reports extends CI_Controller
         $out = fopen('php://output', 'w');
         fputcsv($out, ['Kode Transaksi', 'Tanggal', 'Pelanggan', 'Unit PS', 'Paket', 'Metode', 'Total Paket', 'Total Bayar', 'Status']);
         foreach ($rows as $r) {
-            fputcsv($out, [$r['kode_transaksi'], $r['waktu_mulai'], $r['nama_pelanggan'], $r['kode_unit'], $r['nama_paket'], $r['metode_bayar'], $r['total_harga_paket'], $r['total_bayar'], $r['status_sewa']]);
+            fputcsv($out, [
+                $this->_csv_safe($r['kode_transaksi']),
+                $this->_csv_safe($r['waktu_mulai']),
+                $this->_csv_safe($r['nama_pelanggan']),
+                $this->_csv_safe($r['kode_unit']),
+                $this->_csv_safe($r['nama_paket']),
+                $this->_csv_safe($r['metode_bayar']),
+                $r['total_harga_paket'],
+                $r['total_bayar'],
+                $this->_csv_safe($r['status_sewa'])
+            ]);
         }
         fclose($out);
         exit;
+    }
+
+    private function _csv_safe($value)
+    {
+        $str = (string)$value;
+        if ($str !== '' && in_array($str[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $str;
+        }
+        return $str;
     }
 }

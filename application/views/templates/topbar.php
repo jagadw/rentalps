@@ -9,7 +9,7 @@
       <button type="button" class="btn btn-sm btn-link text-white d-md-none mr-2 p-1" id="btnSidenavToggle" aria-label="Menu">
         <i class="fas fa-bars"></i>
       </button>
-      <span class="h4 mb-0 text-white text-uppercase text-truncate"><?= $title ?? 'Dashboard' ?></span>
+      <span class="h4 mb-0 text-white text-uppercase text-truncate"><?= html_escape($title ?? 'Dashboard') ?></span>
       <ul class="navbar-nav align-items-center ml-auto">
         <li class="nav-item dropdown">
           <a class="nav-link pr-0" href="<?= site_url('profile') ?>">

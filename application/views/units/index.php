@@ -14,15 +14,18 @@
       <tbody>
         <?php foreach ($units as $u): ?>
         <tr>
-          <td><strong><?= $u['kode_unit'] ?></strong></td>
-          <td><?= $u['nama_unit'] ?></td>
-          <td><span class="badge badge-info"><?= $u['tipe_konsol'] ?></span></td>
-          <td><?= $u['nomor_tv'] ?></td>
-          <td><span class="badge badge-<?= $u['status']=='Tersedia'?'success':($u['status']=='Disewa'?'warning':'danger') ?>"><?= $u['status'] ?></span></td>
-          <td><?= $u['keterangan'] ?></td>
+          <td><strong><?= html_escape($u['kode_unit']) ?></strong></td>
+          <td><?= html_escape($u['nama_unit']) ?></td>
+          <td><span class="badge badge-info"><?= html_escape($u['tipe_konsol']) ?></span></td>
+          <td><?= html_escape($u['nomor_tv']) ?></td>
+          <td><span class="badge badge-<?= $u['status']=='Tersedia'?'success':($u['status']=='Disewa'?'warning':'danger') ?>"><?= html_escape($u['status']) ?></span></td>
+          <td><?= html_escape($u['keterangan'] ?? '') ?></td>
           <td>
             <button type="button" class="btn btn-sm btn-outline-primary btn-edit-unit" title="Edit" aria-label="Edit" data-toggle="modal" data-target="#modalEditUnit" data-action="<?= site_url('units/update/'.$u['id']) ?>" data-kode="<?= htmlspecialchars((string)$u['kode_unit'], ENT_QUOTES, 'UTF-8') ?>" data-nama="<?= htmlspecialchars((string)$u['nama_unit'], ENT_QUOTES, 'UTF-8') ?>" data-konsol="<?= htmlspecialchars((string)$u['tipe_konsol'], ENT_QUOTES, 'UTF-8') ?>" data-tv="<?= htmlspecialchars((string)$u['nomor_tv'], ENT_QUOTES, 'UTF-8') ?>" data-status="<?= htmlspecialchars((string)$u['status'], ENT_QUOTES, 'UTF-8') ?>" data-keterangan="<?= htmlspecialchars((string)($u['keterangan'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><i class="fas fa-edit"></i></button>
-            <a href="<?= site_url('units/delete/'.$u['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus" onclick="return confirm('Hapus unit PS ini?')"><i class="fas fa-trash"></i></a>
+            <form method="post" action="<?= site_url('units/delete/'.$u['id']) ?>" class="d-inline" onsubmit="return confirm('Hapus unit PS ini?')">
+              <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
+              <button type="submit" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus"><i class="fas fa-trash"></i></button>
+            </form>
           </td>
         </tr>
         <?php endforeach; ?>
@@ -32,6 +35,7 @@
 </div>
 <div class="modal fade" id="modalUnit"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('units/store') ?>">
+    <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
     <div class="modal-header"><h5 class="modal-title">Tambah Unit PS</h5></div>
     <div class="modal-body">
       <div class="form-group"><label>Kode Unit</label><input type="text" name="kode_unit" class="form-control" placeholder="PS5-03" required></div>
@@ -46,6 +50,7 @@
 </div></div></div>
 <div class="modal fade" id="modalEditUnit"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formEditUnit" action="">
+    <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
     <div class="modal-header"><h5 class="modal-title">Edit Unit PS</h5></div>
     <div class="modal-body">
       <div class="form-group"><label>Kode Unit</label><input type="text" name="kode_unit" id="editUnitKode" class="form-control" required></div>

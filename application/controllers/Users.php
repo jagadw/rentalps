@@ -115,7 +115,7 @@ class Users extends CI_Controller
 
     public function delete($id = NULL)
     {
-        if (!$id) {
+        if ($this->input->method() !== 'post' || !$id) {
             redirect('users');
         }
 
@@ -143,7 +143,7 @@ class Users extends CI_Controller
 
     public function toggle_status($id = NULL)
     {
-        if (!$id) {
+        if ($this->input->method() !== 'post' || !$id) {
             redirect('users');
         }
 

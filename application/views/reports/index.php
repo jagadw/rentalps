@@ -12,8 +12,8 @@
   </div>
   <div class="card-body">
     <form method="get" class="form-inline mb-4">
-      <input type="date" name="start_date" value="<?= $start_date ?>" class="form-control mr-2">
-      <input type="date" name="end_date" value="<?= $end_date ?>" class="form-control mr-2">
+      <input type="date" name="start_date" value="<?= html_escape($start_date) ?>" class="form-control mr-2">
+      <input type="date" name="end_date" value="<?= html_escape($end_date) ?>" class="form-control mr-2">
       <button type="submit" class="btn btn-primary">Filter</button>
     </form>
     <div class="table-responsive">
@@ -22,13 +22,13 @@
         <tbody>
           <?php $grand = 0; foreach ($rentals as $r): if ($r['status_sewa']!='Dibatalkan') $grand += $r['total_bayar']; ?>
           <tr>
-            <td><?= $r['kode_transaksi'] ?></td>
+            <td><?= html_escape($r['kode_transaksi']) ?></td>
             <td><?= date('d/m/Y H:i', strtotime($r['waktu_mulai'])) ?></td>
-            <td><?= $r['nama_pelanggan'] ?></td>
-            <td><?= $r['kode_unit'] ?></td>
+            <td><?= html_escape($r['nama_pelanggan']) ?></td>
+            <td><?= html_escape($r['kode_unit']) ?></td>
             <td><?= format_rupiah($r['total_harga_paket']) ?></td>
             <td><strong><?= format_rupiah($r['total_bayar']) ?></strong></td>
-            <td><?= $r['status_sewa'] ?></td>
+            <td><?= html_escape($r['status_sewa']) ?></td>
           </tr>
           <?php endforeach; ?>
         </tbody>
