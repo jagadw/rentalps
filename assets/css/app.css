@@ -345,3 +345,67 @@ body.blocked-page {
   color: var(--ink);
   line-height: 1;
 }
+
+.sidenav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(19, 21, 16, 0.55);
+  z-index: 1040;
+}
+
+body.nav-open .sidenav-backdrop {
+  display: block;
+}
+
+@media (max-width: 767.98px) {
+  .sidenav.navbar-vertical.fixed-left {
+    transform: translateX(-100%);
+    width: 250px;
+    max-width: 250px;
+    z-index: 1050;
+    transition: transform 0.25s ease;
+  }
+
+  body.nav-open .sidenav.navbar-vertical.fixed-left {
+    transform: translateX(0);
+  }
+
+  .sidenav.fixed-left + .main-content {
+    margin-left: 0 !important;
+  }
+
+  .navbar-top .container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .card-header.d-flex {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .form-inline {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .form-inline .form-control {
+    width: 100%;
+    margin-right: 0 !important;
+  }
+
+  .table td,
+  .table th {
+    padding: 0.75rem;
+  }
+
+  .table td:last-child {
+    white-space: nowrap;
+  }
+}
+

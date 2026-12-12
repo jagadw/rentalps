@@ -164,7 +164,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
           </div>
         </div>
         <div class="map-card">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.4204655764142!2d115.19399807489722!3d-8.651499688007066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd241a9ebfef083%3A0x5975a008047c26fd!2sRENTAL%20PS%20TERDEKAT%20PS%203%20PS%204%20PS%205!5e0!3m2!1sid!2sid!4v1796634487162!5m2!1sid!2sid" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3944.4204655764142!2d115.19399807489722!3d-8.651499688007066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd241a9ebfef083%3A0x5975a008047c26fd!2sRENTAL%20PS%20TERDEKAT%20PS%203%20PS%204%20PS%205!5e0!3m2!1sid!2sid!4v1796634487162!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       </div>
     </section>

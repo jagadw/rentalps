@@ -1,4 +1,19 @@
 document.addEventListener('DOMContentLoaded', function () {
+  var btnSidenavToggle = document.getElementById('btnSidenavToggle');
+  if (btnSidenavToggle) {
+    var backdrop = document.createElement('div');
+    backdrop.className = 'sidenav-backdrop';
+    document.body.appendChild(backdrop);
+
+    btnSidenavToggle.addEventListener('click', function () {
+      document.body.classList.toggle('nav-open');
+    });
+
+    backdrop.addEventListener('click', function () {
+      document.body.classList.remove('nav-open');
+    });
+  }
+
   var alerts = document.querySelectorAll('.alert-dismissible');
   if (alerts.length) {
     setTimeout(function () {
