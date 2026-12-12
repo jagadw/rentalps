@@ -19,8 +19,8 @@
           <td><?= $c['nik_jaminan'] ?></td>
           <td><?= $c['alamat'] ?></td>
           <td>
-            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-cust" data-toggle="modal" data-target="#modalEditCust" data-action="<?= site_url('customers/update/'.$c['id']) ?>" data-nama="<?= htmlspecialchars((string)$c['nama_pelanggan'], ENT_QUOTES, 'UTF-8') ?>" data-hp="<?= htmlspecialchars((string)$c['no_hp'], ENT_QUOTES, 'UTF-8') ?>" data-nik="<?= htmlspecialchars((string)($c['nik_jaminan'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-alamat="<?= htmlspecialchars((string)($c['alamat'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">Edit</button>
-            <a href="<?= site_url('customers/delete/'.$c['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus data pelanggan ini?')">Hapus</a>
+            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-cust" title="Edit" aria-label="Edit" data-toggle="modal" data-target="#modalEditCust" data-action="<?= site_url('customers/update/'.$c['id']) ?>" data-nama="<?= htmlspecialchars((string)$c['nama_pelanggan'], ENT_QUOTES, 'UTF-8') ?>" data-hp="<?= htmlspecialchars((string)$c['no_hp'], ENT_QUOTES, 'UTF-8') ?>" data-nik="<?= htmlspecialchars((string)($c['nik_jaminan'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-alamat="<?= htmlspecialchars((string)($c['alamat'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><i class="fas fa-edit"></i></button>
+            <a href="<?= site_url('customers/delete/'.$c['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus" onclick="return confirm('Hapus data pelanggan ini?')"><i class="fas fa-trash"></i></a>
           </td>
         </tr>
         <?php endforeach; ?>

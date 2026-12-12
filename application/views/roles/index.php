@@ -18,10 +18,10 @@
           <td><strong><?= $r['role_name'] ?></strong></td>
           <td><?= $r['description'] ?></td>
           <td>
-            <a href="<?= site_url('roles/access/'.$r['id']) ?>" class="btn btn-sm btn-warning">Atur Hak Akses</a>
-            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-role" data-toggle="modal" data-target="#modalEditRole" data-action="<?= site_url('roles/update/'.$r['id']) ?>" data-name="<?= htmlspecialchars((string)$r['role_name'], ENT_QUOTES, 'UTF-8') ?>" data-description="<?= htmlspecialchars((string)($r['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">Edit</button>
+            <a href="<?= site_url('roles/access/'.$r['id']) ?>" class="btn btn-sm btn-warning" title="Atur Hak Akses" aria-label="Atur Hak Akses"><i class="fas fa-key"></i></a>
+            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-role" title="Edit" aria-label="Edit" data-toggle="modal" data-target="#modalEditRole" data-action="<?= site_url('roles/update/'.$r['id']) ?>" data-name="<?= htmlspecialchars((string)$r['role_name'], ENT_QUOTES, 'UTF-8') ?>" data-description="<?= htmlspecialchars((string)($r['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><i class="fas fa-edit"></i></button>
             <?php if ((int)$r['id'] !== 1): ?>
-              <a href="<?= site_url('roles/delete/'.$r['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus role ini?')">Hapus</a>
+              <a href="<?= site_url('roles/delete/'.$r['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus" onclick="return confirm('Hapus role ini?')"><i class="fas fa-trash"></i></a>
             <?php endif; ?>
           </td>
         </tr>

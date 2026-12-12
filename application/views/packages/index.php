@@ -20,8 +20,8 @@
           <td><?= format_rupiah($p['harga']) ?></td>
           <td><?= $p['is_active'] ? '<span class="badge badge-success">Aktif</span>' : '<span class="badge badge-danger">Nonaktif</span>' ?></td>
           <td>
-            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-pkg" data-toggle="modal" data-target="#modalEditPkg" data-action="<?= site_url('packages/update/'.$p['id']) ?>" data-nama="<?= htmlspecialchars((string)$p['nama_paket'], ENT_QUOTES, 'UTF-8') ?>" data-konsol="<?= htmlspecialchars((string)$p['tipe_konsol'], ENT_QUOTES, 'UTF-8') ?>" data-durasi="<?= (int)$p['durasi_jam'] ?>" data-harga="<?= (float)$p['harga'] ?>" data-active="<?= (int)$p['is_active'] ?>">Edit</button>
-            <a href="<?= site_url('packages/delete/'.$p['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus paket ini?')">Hapus</a>
+            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-pkg" title="Edit" aria-label="Edit" data-toggle="modal" data-target="#modalEditPkg" data-action="<?= site_url('packages/update/'.$p['id']) ?>" data-nama="<?= htmlspecialchars((string)$p['nama_paket'], ENT_QUOTES, 'UTF-8') ?>" data-konsol="<?= htmlspecialchars((string)$p['tipe_konsol'], ENT_QUOTES, 'UTF-8') ?>" data-durasi="<?= (int)$p['durasi_jam'] ?>" data-harga="<?= (float)$p['harga'] ?>" data-active="<?= (int)$p['is_active'] ?>"><i class="fas fa-edit"></i></button>
+            <a href="<?= site_url('packages/delete/'.$p['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus" onclick="return confirm('Hapus paket ini?')"><i class="fas fa-trash"></i></a>
           </td>
         </tr>
         <?php endforeach; ?>

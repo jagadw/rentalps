@@ -21,8 +21,8 @@
           <td><span class="badge badge-<?= $u['status']=='Tersedia'?'success':($u['status']=='Disewa'?'warning':'danger') ?>"><?= $u['status'] ?></span></td>
           <td><?= $u['keterangan'] ?></td>
           <td>
-            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-unit" data-toggle="modal" data-target="#modalEditUnit" data-action="<?= site_url('units/update/'.$u['id']) ?>" data-kode="<?= htmlspecialchars((string)$u['kode_unit'], ENT_QUOTES, 'UTF-8') ?>" data-nama="<?= htmlspecialchars((string)$u['nama_unit'], ENT_QUOTES, 'UTF-8') ?>" data-konsol="<?= htmlspecialchars((string)$u['tipe_konsol'], ENT_QUOTES, 'UTF-8') ?>" data-tv="<?= htmlspecialchars((string)$u['nomor_tv'], ENT_QUOTES, 'UTF-8') ?>" data-status="<?= htmlspecialchars((string)$u['status'], ENT_QUOTES, 'UTF-8') ?>" data-keterangan="<?= htmlspecialchars((string)($u['keterangan'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">Edit</button>
-            <a href="<?= site_url('units/delete/'.$u['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus unit PS ini?')">Hapus</a>
+            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-unit" title="Edit" aria-label="Edit" data-toggle="modal" data-target="#modalEditUnit" data-action="<?= site_url('units/update/'.$u['id']) ?>" data-kode="<?= htmlspecialchars((string)$u['kode_unit'], ENT_QUOTES, 'UTF-8') ?>" data-nama="<?= htmlspecialchars((string)$u['nama_unit'], ENT_QUOTES, 'UTF-8') ?>" data-konsol="<?= htmlspecialchars((string)$u['tipe_konsol'], ENT_QUOTES, 'UTF-8') ?>" data-tv="<?= htmlspecialchars((string)$u['nomor_tv'], ENT_QUOTES, 'UTF-8') ?>" data-status="<?= htmlspecialchars((string)$u['status'], ENT_QUOTES, 'UTF-8') ?>" data-keterangan="<?= htmlspecialchars((string)($u['keterangan'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"><i class="fas fa-edit"></i></button>
+            <a href="<?= site_url('units/delete/'.$u['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus" onclick="return confirm('Hapus unit PS ini?')"><i class="fas fa-trash"></i></a>
           </td>
         </tr>
         <?php endforeach; ?>

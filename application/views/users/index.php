@@ -20,10 +20,10 @@
           <td><span class="badge badge-primary"><?= $u['role_name'] ?></span></td>
           <td><?= $u['is_active'] ? '<span class="badge badge-success">Aktif</span>' : '<span class="badge badge-danger">Nonaktif</span>' ?></td>
           <td>
-            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-user" data-toggle="modal" data-target="#modalEditUser" data-action="<?= site_url('users/update/'.$u['id']) ?>" data-name="<?= htmlspecialchars((string)$u['name'], ENT_QUOTES, 'UTF-8') ?>" data-email="<?= htmlspecialchars((string)$u['email'], ENT_QUOTES, 'UTF-8') ?>" data-role="<?= (int)$u['role_id'] ?>" data-active="<?= (int)$u['is_active'] ?>">Edit</button>
-            <a href="<?= site_url('users/toggle_status/'.$u['id']) ?>" class="btn btn-sm btn-secondary">Toggle Aktif</a>
+            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-user" title="Edit" aria-label="Edit" data-toggle="modal" data-target="#modalEditUser" data-action="<?= site_url('users/update/'.$u['id']) ?>" data-name="<?= htmlspecialchars((string)$u['name'], ENT_QUOTES, 'UTF-8') ?>" data-email="<?= htmlspecialchars((string)$u['email'], ENT_QUOTES, 'UTF-8') ?>" data-role="<?= (int)$u['role_id'] ?>" data-active="<?= (int)$u['is_active'] ?>"><i class="fas fa-edit"></i></button>
+            <a href="<?= site_url('users/toggle_status/'.$u['id']) ?>" class="btn btn-sm btn-secondary" title="Toggle Aktif" aria-label="Toggle Aktif"><i class="fas fa-power-off"></i></a>
             <?php if ((int)$u['id'] !== (int)$this->session->userdata('user_id')): ?>
-              <a href="<?= site_url('users/delete/'.$u['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus pengguna ini?')">Hapus</a>
+              <a href="<?= site_url('users/delete/'.$u['id']) ?>" class="btn btn-sm btn-danger" title="Hapus" aria-label="Hapus" onclick="return confirm('Hapus pengguna ini?')"><i class="fas fa-trash"></i></a>
             <?php endif; ?>
           </td>
         </tr>
