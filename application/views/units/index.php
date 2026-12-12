@@ -10,7 +10,7 @@
   </div>
   <div class="table-responsive">
     <table class="table align-items-center table-flush">
-      <thead class="thead-light"><tr><th>Kode</th><th>Nama Unit</th><th>Konsol</th><th>TV</th><th>Status</th><th>Keterangan</th></tr></thead>
+      <thead class="thead-light"><tr><th>Kode</th><th>Nama Unit</th><th>Konsol</th><th>TV</th><th>Status</th><th>Keterangan</th><th>Aksi</th></tr></thead>
       <tbody>
         <?php foreach ($units as $u): ?>
         <tr>
@@ -20,6 +20,10 @@
           <td><?= $u['nomor_tv'] ?></td>
           <td><span class="badge badge-<?= $u['status']=='Tersedia'?'success':($u['status']=='Disewa'?'warning':'danger') ?>"><?= $u['status'] ?></span></td>
           <td><?= $u['keterangan'] ?></td>
+          <td>
+            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-unit" data-toggle="modal" data-target="#modalEditUnit" data-action="<?= site_url('units/update/'.$u['id']) ?>" data-kode="<?= htmlspecialchars((string)$u['kode_unit'], ENT_QUOTES, 'UTF-8') ?>" data-nama="<?= htmlspecialchars((string)$u['nama_unit'], ENT_QUOTES, 'UTF-8') ?>" data-konsol="<?= htmlspecialchars((string)$u['tipe_konsol'], ENT_QUOTES, 'UTF-8') ?>" data-tv="<?= htmlspecialchars((string)$u['nomor_tv'], ENT_QUOTES, 'UTF-8') ?>" data-status="<?= htmlspecialchars((string)$u['status'], ENT_QUOTES, 'UTF-8') ?>" data-keterangan="<?= htmlspecialchars((string)($u['keterangan'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">Edit</button>
+            <a href="<?= site_url('units/delete/'.$u['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus unit PS ini?')">Hapus</a>
+          </td>
         </tr>
         <?php endforeach; ?>
       </tbody>
@@ -38,5 +42,19 @@
       <div class="form-group"><label>Keterangan</label><textarea name="keterangan" class="form-control"></textarea></div>
     </div>
     <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+  </form>
+</div></div></div>
+<div class="modal fade" id="modalEditUnit"><div class="modal-dialog"><div class="modal-content">
+  <form method="post" id="formEditUnit" action="">
+    <div class="modal-header"><h5 class="modal-title">Edit Unit PS</h5></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Kode Unit</label><input type="text" name="kode_unit" id="editUnitKode" class="form-control" required></div>
+      <div class="form-group"><label>Nama Unit</label><input type="text" name="nama_unit" id="editUnitNama" class="form-control" required></div>
+      <div class="form-group"><label>Tipe Konsol</label><select name="tipe_konsol" id="editUnitKonsol" class="form-control"><option>PS3</option><option>PS4</option><option>PS5</option></select></div>
+      <div class="form-group"><label>Nomor TV</label><input type="text" name="nomor_tv" id="editUnitTv" class="form-control" required></div>
+      <div class="form-group"><label>Status</label><select name="status" id="editUnitStatus" class="form-control"><option>Tersedia</option><option>Disewa</option><option>Maintenance</option></select></div>
+      <div class="form-group"><label>Keterangan</label><textarea name="keterangan" id="editUnitKeterangan" class="form-control"></textarea></div>
+    </div>
+    <div class="modal-footer"><button type="submit" class="btn btn-primary">Perbarui</button></div>
   </form>
 </div></div></div>

@@ -47,6 +47,61 @@ class Roles extends CI_Controller
         redirect('roles');
     }
 
+    public function update($id = NULL)
+    {
+        if ($this->input->method() !== 'post' || !$id) {
+            redirect('roles');
+        }
+
+        $role = $this->Rbac_model->get_role_by_id((int)$id);
+        if (!$role) {
+            $this->session->set_flashdata('error', 'Role tidak ditemukan.');
+            redirect('roles');
+        }
+
+        $this->form_validation->set_rules('role_name', 'Nama Role', 'required|trim');
+        if ($this->form_validation->run() == FALSE) {
+            $this->session->set_flashdata('error', strip_tags(validation_errors(' ', ' ')));
+            redirect('roles');
+        }
+
+        $this->db->update('roles', [
+            'role_name'   => $this->input->post('role_name', TRUE),
+            'description' => $this->input->post('description', TRUE)
+        ], ['id' => (int)$id]);
+
+        $this->session->set_flashdata('success', 'Role berhasil diperbarui.');
+        redirect('roles');
+    }
+
+    public function delete($id = NULL)
+    {
+        if (!$id) {
+            redirect('roles');
+        }
+
+        if ((int)$id === 1) {
+            $this->session->set_flashdata('error', 'Role Administrator tidak dapat dihapus.');
+            redirect('roles');
+        }
+
+        $role = $this->Rbac_model->get_role_by_id((int)$id);
+        if (!$role) {
+            $this->session->set_flashdata('error', 'Role tidak ditemukan.');
+            redirect('roles');
+        }
+
+        $used = $this->db->where('role_id', (int)$id)->count_all_results('users');
+        if ($used > 0) {
+            $this->session->set_flashdata('error', 'Role tidak dapat dihapus karena masih digunakan oleh user.');
+            redirect('roles');
+        }
+
+        $this->db->delete('roles', ['id' => (int)$id]);
+        $this->session->set_flashdata('success', 'Role berhasil dihapus.');
+        redirect('roles');
+    }
+
     public function access($role_id = NULL)
     {
         if (!$role_id) {

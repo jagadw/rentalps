@@ -17,7 +17,13 @@
           <td><?= $r['id'] ?></td>
           <td><strong><?= $r['role_name'] ?></strong></td>
           <td><?= $r['description'] ?></td>
-          <td><a href="<?= site_url('roles/access/'.$r['id']) ?>" class="btn btn-sm btn-warning">Atur Hak Akses</a></td>
+          <td>
+            <a href="<?= site_url('roles/access/'.$r['id']) ?>" class="btn btn-sm btn-warning">Atur Hak Akses</a>
+            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-role" data-toggle="modal" data-target="#modalEditRole" data-action="<?= site_url('roles/update/'.$r['id']) ?>" data-name="<?= htmlspecialchars((string)$r['role_name'], ENT_QUOTES, 'UTF-8') ?>" data-description="<?= htmlspecialchars((string)($r['description'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">Edit</button>
+            <?php if ((int)$r['id'] !== 1): ?>
+              <a href="<?= site_url('roles/delete/'.$r['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus role ini?')">Hapus</a>
+            <?php endif; ?>
+          </td>
         </tr>
         <?php endforeach; ?>
       </tbody>
@@ -32,5 +38,15 @@
       <div class="form-group"><label>Deskripsi</label><textarea name="description" class="form-control"></textarea></div>
     </div>
     <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+  </form>
+</div></div></div>
+<div class="modal fade" id="modalEditRole"><div class="modal-dialog"><div class="modal-content">
+  <form method="post" id="formEditRole" action="">
+    <div class="modal-header"><h5 class="modal-title">Edit Role</h5></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Nama Role</label><input type="text" name="role_name" id="editRoleName" class="form-control" required></div>
+      <div class="form-group"><label>Deskripsi</label><textarea name="description" id="editRoleDescription" class="form-control"></textarea></div>
+    </div>
+    <div class="modal-footer"><button type="submit" class="btn btn-primary">Perbarui</button></div>
   </form>
 </div></div></div>

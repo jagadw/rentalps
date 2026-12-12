@@ -48,4 +48,56 @@ document.addEventListener('DOMContentLoaded', function () {
 
     extendJam.addEventListener('input', updateExtendTotal);
   }
+
+  document.querySelectorAll('.btn-edit-role').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('formEditRole').action = btn.getAttribute('data-action') || '';
+      document.getElementById('editRoleName').value = btn.getAttribute('data-name') || '';
+      document.getElementById('editRoleDescription').value = btn.getAttribute('data-description') || '';
+    });
+  });
+
+  document.querySelectorAll('.btn-edit-user').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('formEditUser').action = btn.getAttribute('data-action') || '';
+      document.getElementById('editUserName').value = btn.getAttribute('data-name') || '';
+      document.getElementById('editUserEmail').value = btn.getAttribute('data-email') || '';
+      document.getElementById('editUserRole').value = btn.getAttribute('data-role') || '';
+      document.getElementById('editUserActive').checked = btn.getAttribute('data-active') === '1';
+    });
+  });
+
+  document.querySelectorAll('.btn-edit-unit').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('formEditUnit').action = btn.getAttribute('data-action') || '';
+      document.getElementById('editUnitKode').value = btn.getAttribute('data-kode') || '';
+      document.getElementById('editUnitNama').value = btn.getAttribute('data-nama') || '';
+      document.getElementById('editUnitKonsol').value = btn.getAttribute('data-konsol') || '';
+      document.getElementById('editUnitTv').value = btn.getAttribute('data-tv') || '';
+      document.getElementById('editUnitStatus').value = btn.getAttribute('data-status') || '';
+      document.getElementById('editUnitKeterangan').value = btn.getAttribute('data-keterangan') || '';
+    });
+  });
+
+  document.querySelectorAll('.btn-edit-pkg').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('formEditPkg').action = btn.getAttribute('data-action') || '';
+      document.getElementById('editPkgNama').value = btn.getAttribute('data-nama') || '';
+      document.getElementById('editPkgKonsol').value = btn.getAttribute('data-konsol') || '';
+      document.getElementById('editPkgDurasi').value = btn.getAttribute('data-durasi') || '';
+      document.getElementById('editPkgHarga').value = btn.getAttribute('data-harga') || '';
+      document.getElementById('editPkgDenda').value = btn.getAttribute('data-denda') || '';
+      document.getElementById('editPkgActive').checked = btn.getAttribute('data-active') === '1';
+    });
+  });
+
+  document.querySelectorAll('.btn-edit-cust').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.getElementById('formEditCust').action = btn.getAttribute('data-action') || '';
+      document.getElementById('editCustNama').value = btn.getAttribute('data-nama') || '';
+      document.getElementById('editCustHp').value = btn.getAttribute('data-hp') || '';
+      document.getElementById('editCustNik').value = btn.getAttribute('data-nik') || '';
+      document.getElementById('editCustAlamat').value = btn.getAttribute('data-alamat') || '';
+    });
+  });
 });

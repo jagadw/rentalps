@@ -10,7 +10,7 @@
   </div>
   <div class="table-responsive">
     <table class="table align-items-center table-flush">
-      <thead class="thead-light"><tr><th>Nama Pelanggan</th><th>No. HP</th><th>NIK / Jaminan</th><th>Alamat</th></tr></thead>
+      <thead class="thead-light"><tr><th>Nama Pelanggan</th><th>No. HP</th><th>NIK / Jaminan</th><th>Alamat</th><th>Aksi</th></tr></thead>
       <tbody>
         <?php foreach ($customers as $c): ?>
         <tr>
@@ -18,6 +18,10 @@
           <td><?= $c['no_hp'] ?></td>
           <td><?= $c['nik_jaminan'] ?></td>
           <td><?= $c['alamat'] ?></td>
+          <td>
+            <button type="button" class="btn btn-sm btn-outline-primary btn-edit-cust" data-toggle="modal" data-target="#modalEditCust" data-action="<?= site_url('customers/update/'.$c['id']) ?>" data-nama="<?= htmlspecialchars((string)$c['nama_pelanggan'], ENT_QUOTES, 'UTF-8') ?>" data-hp="<?= htmlspecialchars((string)$c['no_hp'], ENT_QUOTES, 'UTF-8') ?>" data-nik="<?= htmlspecialchars((string)($c['nik_jaminan'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" data-alamat="<?= htmlspecialchars((string)($c['alamat'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">Edit</button>
+            <a href="<?= site_url('customers/delete/'.$c['id']) ?>" class="btn btn-sm btn-danger" onclick="return confirm('Hapus data pelanggan ini?')">Hapus</a>
+          </td>
         </tr>
         <?php endforeach; ?>
       </tbody>
@@ -34,5 +38,17 @@
       <div class="form-group"><label>Alamat</label><textarea name="alamat" class="form-control"></textarea></div>
     </div>
     <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+  </form>
+</div></div></div>
+<div class="modal fade" id="modalEditCust"><div class="modal-dialog"><div class="modal-content">
+  <form method="post" id="formEditCust" action="">
+    <div class="modal-header"><h5 class="modal-title">Edit Pelanggan</h5></div>
+    <div class="modal-body">
+      <div class="form-group"><label>Nama Pelanggan</label><input type="text" name="nama_pelanggan" id="editCustNama" class="form-control" required></div>
+      <div class="form-group"><label>No. HP</label><input type="text" name="no_hp" id="editCustHp" class="form-control" required></div>
+      <div class="form-group"><label>NIK / Jaminan</label><input type="text" name="nik_jaminan" id="editCustNik" class="form-control"></div>
+      <div class="form-group"><label>Alamat</label><textarea name="alamat" id="editCustAlamat" class="form-control"></textarea></div>
+    </div>
+    <div class="modal-footer"><button type="submit" class="btn btn-primary">Perbarui</button></div>
   </form>
 </div></div></div>

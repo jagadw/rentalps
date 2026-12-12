@@ -61,6 +61,86 @@ class Users extends CI_Controller
         redirect('users');
     }
 
+    public function update($id = NULL)
+    {
+        if ($this->input->method() !== 'post' || !$id) {
+            redirect('users');
+        }
+
+        $user = $this->db->get_where('users', ['id' => (int)$id])->row_array();
+        if (!$user) {
+            $this->session->set_flashdata('error', 'Pengguna tidak ditemukan.');
+            redirect('users');
+        }
+
+        $this->form_validation->set_rules('name', 'Nama', 'required|trim');
+        $this->form_validation->set_rules('email', 'Email', 'required|trim|valid_email');
+        $this->form_validation->set_rules('role_id', 'Role', 'required|integer');
+        if ($this->input->post('password')) {
+            $this->form_validation->set_rules('password', 'Password', 'min_length[6]');
+        }
+
+        if ($this->form_validation->run() == FALSE) {
+            $this->session->set_flashdata('error', strip_tags(validation_errors(' ', ' ')));
+            redirect('users');
+        }
+
+        $email = $this->input->post('email', TRUE);
+        $dup = $this->db->where('email', $email)->where('id !=', (int)$id)->count_all_results('users');
+        if ($dup > 0) {
+            $this->session->set_flashdata('error', 'Email sudah digunakan oleh pengguna lain.');
+            redirect('users');
+        }
+
+        $role_id = (int)$this->input->post('role_id');
+        if (!$this->Rbac_model->get_role_by_id($role_id)) {
+            $this->session->set_flashdata('error', 'Role tidak valid.');
+            redirect('users');
+        }
+
+        $update = [
+            'name'      => $this->input->post('name', TRUE),
+            'email'     => $email,
+            'role_id'   => $role_id,
+            'is_active' => ((int)$id === (int)$this->session->userdata('user_id')) ? 1 : ($this->input->post('is_active') ? 1 : 0)
+        ];
+        if ($this->input->post('password')) {
+            $update['password'] = password_hash($this->input->post('password'), PASSWORD_BCRYPT);
+        }
+
+        $this->db->update('users', $update, ['id' => (int)$id]);
+        $this->session->set_flashdata('success', 'Data pengguna berhasil diperbarui.');
+        redirect('users');
+    }
+
+    public function delete($id = NULL)
+    {
+        if (!$id) {
+            redirect('users');
+        }
+
+        if ((int)$id === (int)$this->session->userdata('user_id')) {
+            $this->session->set_flashdata('error', 'Tidak dapat menghapus akun yang sedang digunakan.');
+            redirect('users');
+        }
+
+        $user = $this->db->get_where('users', ['id' => (int)$id])->row_array();
+        if (!$user) {
+            $this->session->set_flashdata('error', 'Pengguna tidak ditemukan.');
+            redirect('users');
+        }
+
+        $used = $this->db->where('user_id', (int)$id)->count_all_results('rentals');
+        if ($used > 0) {
+            $this->session->set_flashdata('error', 'Pengguna tidak dapat dihapus karena memiliki riwayat transaksi.');
+            redirect('users');
+        }
+
+        $this->db->delete('users', ['id' => (int)$id]);
+        $this->session->set_flashdata('success', 'Pengguna berhasil dihapus.');
+        redirect('users');
+    }
+
     public function toggle_status($id = NULL)
     {
         if (!$id) {
