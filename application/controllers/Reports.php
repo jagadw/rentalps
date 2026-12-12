@@ -45,9 +45,9 @@ class Reports extends CI_Controller
         header('Content-Type: text/csv; charset=utf-8');
         header("Content-Disposition: attachment; filename=laporan_rental_ps_{$start}_{$end}.csv");
         $out = fopen('php://output', 'w');
-        fputcsv($out, ['Kode Transaksi', 'Tanggal', 'Pelanggan', 'Unit PS', 'Paket', 'Metode', 'Total Paket', 'Denda', 'Total Bayar', 'Status']);
+        fputcsv($out, ['Kode Transaksi', 'Tanggal', 'Pelanggan', 'Unit PS', 'Paket', 'Metode', 'Total Paket', 'Total Bayar', 'Status']);
         foreach ($rows as $r) {
-            fputcsv($out, [$r['kode_transaksi'], $r['waktu_mulai'], $r['nama_pelanggan'], $r['kode_unit'], $r['nama_paket'], $r['metode_bayar'], $r['total_harga_paket'], $r['total_denda'], $r['total_bayar'], $r['status_sewa']]);
+            fputcsv($out, [$r['kode_transaksi'], $r['waktu_mulai'], $r['nama_pelanggan'], $r['kode_unit'], $r['nama_paket'], $r['metode_bayar'], $r['total_harga_paket'], $r['total_bayar'], $r['status_sewa']]);
         }
         fclose($out);
         exit;

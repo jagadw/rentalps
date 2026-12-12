@@ -94,18 +94,17 @@ CREATE TABLE `rental_packages` (
   `tipe_konsol` ENUM('PS3','PS4','PS5','Semua') NOT NULL DEFAULT 'Semua',
   `durasi_jam` INT(11) NOT NULL,
   `harga` DECIMAL(12,2) NOT NULL,
-  `denda_per_jam` DECIMAL(12,2) NOT NULL,
   `is_active` TINYINT(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `rental_packages` (`id`, `nama_paket`, `tipe_konsol`, `durasi_jam`, `harga`, `denda_per_jam`, `is_active`) VALUES
-(1, 'Reguler PS3 - 1 Jam', 'PS3', 1, 6000.00, 6000.00, 1),
-(2, 'Paket Hemat PS3 - 3 Jam', 'PS3', 3, 15000.00, 6000.00, 1),
-(3, 'Reguler PS4 - 1 Jam', 'PS4', 1, 10000.00, 10000.00, 1),
-(4, 'Paket Puas PS4 - 3 Jam', 'PS4', 3, 27000.00, 10000.00, 1),
-(5, 'Reguler PS5 - 1 Jam', 'PS5', 1, 18000.00, 18000.00, 1),
-(6, 'Paket Malam PS5 - 5 Jam', 'PS5', 5, 75000.00, 18000.00, 1);
+INSERT INTO `rental_packages` (`id`, `nama_paket`, `tipe_konsol`, `durasi_jam`, `harga`, `is_active`) VALUES
+(1, 'Reguler PS3 - 1 Jam', 'PS3', 1, 6000.00, 1),
+(2, 'Paket Hemat PS3 - 3 Jam', 'PS3', 3, 15000.00, 1),
+(3, 'Reguler PS4 - 1 Jam', 'PS4', 1, 10000.00, 1),
+(4, 'Paket Puas PS4 - 3 Jam', 'PS4', 3, 27000.00, 1),
+(5, 'Reguler PS5 - 1 Jam', 'PS5', 1, 18000.00, 1),
+(6, 'Paket Malam PS5 - 5 Jam', 'PS5', 5, 75000.00, 1);
 
 CREATE TABLE `customers` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
@@ -134,9 +133,7 @@ CREATE TABLE `rentals` (
   `waktu_selesai_estimasi` DATETIME NOT NULL,
   `waktu_kembali_aktual` DATETIME DEFAULT NULL,
   `durasi_paket_jam` INT(11) NOT NULL,
-  `extra_jam` INT(11) NOT NULL DEFAULT 0,
   `total_harga_paket` DECIMAL(12,2) NOT NULL,
-  `total_denda` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
   `total_bayar` DECIMAL(12,2) NOT NULL,
   `metode_bayar` ENUM('Tunai','QRIS','Transfer') NOT NULL DEFAULT 'Tunai',
   `status_sewa` ENUM('Berjalan','Selesai','Dibatalkan') NOT NULL DEFAULT 'Berjalan',
@@ -153,9 +150,9 @@ CREATE TABLE `rentals` (
   CONSTRAINT `fk_rentals_package` FOREIGN KEY (`package_id`) REFERENCES `rental_packages` (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `rentals` (`kode_transaksi`, `user_id`, `customer_id`, `unit_id`, `package_id`, `waktu_mulai`, `waktu_selesai_estimasi`, `waktu_kembali_aktual`, `durasi_paket_jam`, `extra_jam`, `total_harga_paket`, `total_denda`, `total_bayar`, `metode_bayar`, `status_sewa`, `catatan`) VALUES
-('TRX-20261205001', 2, 1, 3, 4, '2026-12-05 14:00:00', '2026-12-05 17:00:00', '2026-12-05 17:00:00', 3, 0, 27000.00, 0.00, 27000.00, 'QRIS', 'Selesai', 'Tepat waktu'),
-('TRX-20261205002', 2, 2, 5, 6, '2026-12-05 19:00:00', '2026-12-06 00:00:00', '2026-12-06 01:00:00', 5, 1, 75000.00, 18000.00, 93000.00, 'Tunai', 'Selesai', 'Tambah 1 jam malam'),
-('TRX-20261206001', 2, 3, 1, 2, '2026-12-06 16:00:00', '2026-12-06 19:00:00', '2026-12-06 19:00:00', 3, 0, 15000.00, 0.00, 15000.00, 'Tunai', 'Selesai', NULL),
-('TRX-20261207001', 2, 4, 2, 4, '2026-12-07 09:00:00', '2026-12-07 12:00:00', NULL, 3, 0, 27000.00, 0.00, 27000.00, 'QRIS', 'Berjalan', 'Main berdua'),
-('TRX-20261207002', 1, 1, 4, 5, '2026-12-07 09:15:00', '2026-12-07 10:15:00', NULL, 1, 0, 18000.00, 0.00, 18000.00, 'Tunai', 'Berjalan', NULL);
+INSERT INTO `rentals` (`kode_transaksi`, `user_id`, `customer_id`, `unit_id`, `package_id`, `waktu_mulai`, `waktu_selesai_estimasi`, `waktu_kembali_aktual`, `durasi_paket_jam`, `total_harga_paket`, `total_bayar`, `metode_bayar`, `status_sewa`, `catatan`) VALUES
+('TRX-2026-12-05-0001', 2, 1, 3, 4, '2026-12-05 14:00:00', '2026-12-05 17:00:00', '2026-12-05 17:00:00', 3, 27000.00, 27000.00, 'QRIS', 'Selesai', 'Tepat waktu'),
+('TRX-2026-12-05-0002', 2, 2, 5, 6, '2026-12-05 19:00:00', '2026-12-06 01:00:00', '2026-12-06 01:00:00', 6, 90000.00, 90000.00, 'Tunai', 'Selesai', '+1 jam'),
+('TRX-2026-12-06-0001', 2, 3, 1, 2, '2026-12-06 16:00:00', '2026-12-06 19:00:00', '2026-12-06 19:00:00', 3, 15000.00, 15000.00, 'Tunai', 'Selesai', NULL),
+('TRX-2026-12-07-0001', 2, 4, 2, 4, '2026-12-07 09:00:00', '2026-12-07 12:00:00', NULL, 3, 27000.00, 27000.00, 'QRIS', 'Berjalan', 'Main berdua'),
+('TRX-2026-12-07-0002', 1, 1, 4, 5, '2026-12-07 09:15:00', '2026-12-07 10:15:00', NULL, 1, 18000.00, 18000.00, 'Tunai', 'Berjalan', NULL);

@@ -58,7 +58,7 @@ class Rental_model extends CI_Model
 
     public function get_all_rentals($status = null, $start_date = null, $end_date = null)
     {
-        $this->db->select('rentals.*, customers.nama_pelanggan, customers.no_hp, ps_units.kode_unit, ps_units.nama_unit, ps_units.tipe_konsol, rental_packages.nama_paket, rental_packages.denda_per_jam, users.name AS kasir_name');
+        $this->db->select('rentals.*, customers.nama_pelanggan, customers.no_hp, ps_units.kode_unit, ps_units.nama_unit, ps_units.tipe_konsol, rental_packages.nama_paket, rental_packages.harga AS harga_paket, rental_packages.durasi_jam AS durasi_paket, users.name AS kasir_name');
         $this->db->from('rentals');
         $this->db->join('customers', 'rentals.customer_id = customers.id');
         $this->db->join('ps_units', 'rentals.unit_id = ps_units.id');

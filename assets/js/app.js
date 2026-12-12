@@ -86,7 +86,6 @@ document.addEventListener('DOMContentLoaded', function () {
       document.getElementById('editPkgKonsol').value = btn.getAttribute('data-konsol') || '';
       document.getElementById('editPkgDurasi').value = btn.getAttribute('data-durasi') || '';
       document.getElementById('editPkgHarga').value = btn.getAttribute('data-harga') || '';
-      document.getElementById('editPkgDenda').value = btn.getAttribute('data-denda') || '';
       document.getElementById('editPkgActive').checked = btn.getAttribute('data-active') === '1';
     });
   });

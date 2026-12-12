@@ -27,7 +27,7 @@
           <td><span class="badge badge-<?= $r['status_sewa']=='Selesai'?'success':($r['status_sewa']=='Dibatalkan'?'danger':'warning') ?>"><?= $r['status_sewa'] ?></span></td>
           <td>
             <?php if ($r['status_sewa'] == 'Berjalan'): ?>
-              <button type="button" class="btn btn-sm btn-outline-primary btn-extend" data-toggle="modal" data-target="#modalExtend" data-action="<?= site_url('rentals/extend/'.$r['id']) ?>" data-kode="<?= htmlspecialchars($r['kode_transaksi'], ENT_QUOTES, 'UTF-8') ?>" data-unit="<?= htmlspecialchars($r['kode_unit'], ENT_QUOTES, 'UTF-8') ?>" data-pelanggan="<?= htmlspecialchars($r['nama_pelanggan'], ENT_QUOTES, 'UTF-8') ?>" data-estimasi="<?= date('d/m H:i', strtotime($r['waktu_selesai_estimasi'])) ?>" data-tarif="<?= (float)$r['denda_per_jam'] ?>">+ Durasi</button>
+              <button type="button" class="btn btn-sm btn-outline-primary btn-extend" data-toggle="modal" data-target="#modalExtend" data-action="<?= site_url('rentals/extend/'.$r['id']) ?>" data-kode="<?= htmlspecialchars($r['kode_transaksi'], ENT_QUOTES, 'UTF-8') ?>" data-unit="<?= htmlspecialchars($r['kode_unit'], ENT_QUOTES, 'UTF-8') ?>" data-pelanggan="<?= htmlspecialchars($r['nama_pelanggan'], ENT_QUOTES, 'UTF-8') ?>" data-estimasi="<?= date('d/m H:i', strtotime($r['waktu_selesai_estimasi'])) ?>" data-tarif="<?= round((float)$r['harga_paket'] / max(1, (int)$r['durasi_paket'])) ?>">+ Durasi</button>
               <a href="<?= site_url('rentals/checkout/'.$r['id']) ?>" class="btn btn-sm btn-success" onclick="return confirm('Proses Check-out transaksi ini?')">Check-out</a>
             <?php else: ?>
               <span class="text-muted text-xs"><?= $r['status_sewa'] ?></span>

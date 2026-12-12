@@ -106,19 +106,12 @@ class Rentals extends CI_Controller
             redirect('rentals');
         }
 
-        $pkg = $this->db->get_where('rental_packages', ['id' => $rental['package_id']])->row_array();
-        $denda_per_jam = $pkg ? (float)$pkg['denda_per_jam'] : 0.0;
         $now = time();
-        $est = strtotime($rental['waktu_selesai_estimasi']);
-        $extra_jam = ($now > $est) ? (int)ceil(($now - $est) / 3600) : 0;
-        $total_denda = $extra_jam * $denda_per_jam;
-        $total_bayar = (float)$rental['total_harga_paket'] + $total_denda;
+        $total_bayar = (float)$rental['total_harga_paket'];
 
         $this->db->trans_start();
         $this->db->update('rentals', [
             'waktu_kembali_aktual' => date('Y-m-d H:i:s', $now),
-            'extra_jam'            => $extra_jam,
-            'total_denda'          => $total_denda,
             'total_bayar'          => $total_bayar,
             'status_sewa'          => 'Selesai'
         ], ['id' => (int)$id]);
@@ -155,10 +148,9 @@ class Rentals extends CI_Controller
 
         $tambah_jam = (int)$this->input->post('tambah_jam');
         $pkg = $this->db->get_where('rental_packages', ['id' => $rental['package_id']])->row_array();
-        $tarif_per_jam = $pkg ? (float)$pkg['denda_per_jam'] : 0.0;
-        if ($tarif_per_jam <= 0 && $pkg && (int)$pkg['durasi_jam'] > 0) {
-            $tarif_per_jam = (float)$pkg['harga'] / (int)$pkg['durasi_jam'];
-        }
+        $tarif_per_jam = ($pkg && (int)$pkg['durasi_jam'] > 0)
+            ? round((float)$pkg['harga'] / (int)$pkg['durasi_jam'])
+            : 0.0;
 
         $biaya_tambahan = $tambah_jam * $tarif_per_jam;
         $estimasi_baru = date('Y-m-d H:i:s', strtotime($rental['waktu_selesai_estimasi'] . " +{$tambah_jam} hours"));

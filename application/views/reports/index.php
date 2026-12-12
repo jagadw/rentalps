@@ -18,7 +18,7 @@
     </form>
     <div class="table-responsive">
       <table class="table align-items-center table-flush">
-        <thead class="thead-light"><tr><th>Kode</th><th>Tanggal</th><th>Pelanggan</th><th>Unit</th><th>Harga Paket</th><th>Denda</th><th>Total Bayar</th><th>Status</th></tr></thead>
+        <thead class="thead-light"><tr><th>Kode</th><th>Tanggal</th><th>Pelanggan</th><th>Unit</th><th>Harga Paket</th><th>Total Bayar</th><th>Status</th></tr></thead>
         <tbody>
           <?php $grand = 0; foreach ($rentals as $r): if ($r['status_sewa']!='Dibatalkan') $grand += $r['total_bayar']; ?>
           <tr>
@@ -27,13 +27,12 @@
             <td><?= $r['nama_pelanggan'] ?></td>
             <td><?= $r['kode_unit'] ?></td>
             <td><?= format_rupiah($r['total_harga_paket']) ?></td>
-            <td><?= format_rupiah($r['total_denda']) ?></td>
             <td><strong><?= format_rupiah($r['total_bayar']) ?></strong></td>
             <td><?= $r['status_sewa'] ?></td>
           </tr>
           <?php endforeach; ?>
         </tbody>
-        <tfoot><tr><th colspan="6" class="text-right">Total Pendapatan Periode:</th><th colspan="2"><?= format_rupiah($grand) ?></th></tr></tfoot>
+        <tfoot><tr><th colspan="5" class="text-right">Total Pendapatan Periode:</th><th colspan="2"><?= format_rupiah($grand) ?></th></tr></tfoot>
       </table>
     </div>
   </div>
