@@ -27,9 +27,9 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO `users` (`id`, `role_id`, `name`, `email`, `password`, `is_active`, `created_at`) VALUES
-(1, 1, 'Ayu Cantika', 'admin@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:00:00'),
-(2, 2, 'Ketut Garing', 'kasir@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:05:00'),
-(3, 3, 'Icibos', 'owner@gmail.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1, '2026-12-01 08:10:00');
+(1, 1, 'Ayu Cantika', 'admin@gmail.com', '$2y$10$yaECNw6j.898J9G3iS7q2.91y5DNxNfg.fwcuM6XzIBNEmVqkYAOi', 1, '2026-12-01 08:00:00'),
+(2, 2, 'Ketut Garing', 'kasir@gmail.com', '$2y$10$4oX3Mo.6.7mDd.jmsjoFFekFJVM1/7left3R0jKOAsvp/v6yE9oUO', 1, '2026-12-01 08:05:00'),
+(3, 3, 'Icibos', 'owner@gmail.com', '$2y$10$4oX3Mo.6.7mDd.jmsjoFFekFJVM1/7left3R0jKOAsvp/v6yE9oUO', 1, '2026-12-01 08:10:00');
 
 CREATE TABLE `menus` (
   `id` INT(11) NOT NULL AUTO_INCREMENT,
