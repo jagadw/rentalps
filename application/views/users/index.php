@@ -41,7 +41,7 @@
 <div class="modal fade" id="modalUser"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('users/store') ?>">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Tambah Pengguna</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Tambah Pengguna</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama</label><input type="text" name="name" class="form-control" required></div>
       <div class="form-group"><label>Email</label><input type="email" name="email" class="form-control" required></div>
@@ -53,13 +53,13 @@
       </div>
       <div class="form-check"><input type="checkbox" name="is_active" value="1" checked class="form-check-input"> <label class="form-check-label">Aktif</label></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Simpan</button></div>
   </form>
 </div></div></div>
 <div class="modal fade" id="modalEditUser"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formEditUser" action="">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Edit Pengguna</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Edit Pengguna</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama</label><input type="text" name="name" id="editUserName" class="form-control" required></div>
       <div class="form-group"><label>Email</label><input type="email" name="email" id="editUserEmail" class="form-control" required></div>
@@ -71,6 +71,6 @@
       </div>
       <div class="form-check"><input type="checkbox" name="is_active" id="editUserActive" value="1" class="form-check-input"> <label class="form-check-label" for="editUserActive">Aktif</label></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Perbarui</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Perbarui</button></div>
   </form>
 </div></div></div>

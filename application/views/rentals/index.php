@@ -45,7 +45,7 @@
 <div class="modal fade" id="modalRental"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('rentals/store') ?>">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Transaksi Sewa Baru</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Transaksi Sewa Baru</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Pelanggan</label>
         <select name="customer_id" class="form-control" required>
@@ -67,13 +67,13 @@
       </div>
       <div class="form-group"><label>Catatan</label><input type="text" name="catatan" class="form-control"></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Mulai Sewa</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Mulai Sewa</button></div>
   </form>
 </div></div></div>
 <div class="modal fade" id="modalExtend"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formExtend" action="">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Tambah Durasi Sewa</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Tambah Durasi Sewa</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="mb-3">
         <div class="text-xs text-muted text-uppercase">Transaksi</div>
@@ -93,6 +93,6 @@
         <span class="text-muted">Tambahan biaya: <strong id="extendTotal"></strong></span>
       </div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Tambah Durasi</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Tambah Durasi</button></div>
   </form>
 </div></div></div>

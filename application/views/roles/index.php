@@ -36,22 +36,22 @@
 <div class="modal fade" id="modalRole"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('roles/store') ?>">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Tambah Role</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Tambah Role</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Role</label><input type="text" name="role_name" class="form-control" required></div>
       <div class="form-group"><label>Deskripsi</label><textarea name="description" class="form-control"></textarea></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Simpan</button></div>
   </form>
 </div></div></div>
 <div class="modal fade" id="modalEditRole"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formEditRole" action="">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Edit Role</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Edit Role</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Role</label><input type="text" name="role_name" id="editRoleName" class="form-control" required></div>
       <div class="form-group"><label>Deskripsi</label><textarea name="description" id="editRoleDescription" class="form-control"></textarea></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Perbarui</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Perbarui</button></div>
   </form>
 </div></div></div>

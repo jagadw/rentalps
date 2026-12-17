@@ -34,26 +34,26 @@
 <div class="modal fade" id="modalCust"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('customers/store') ?>">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Tambah Pelanggan</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Tambah Pelanggan</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Pelanggan</label><input type="text" name="nama_pelanggan" class="form-control" required></div>
       <div class="form-group"><label>No. HP</label><input type="text" name="no_hp" class="form-control" required></div>
       <div class="form-group"><label>NIK / Jaminan</label><input type="text" name="nik_jaminan" class="form-control"></div>
       <div class="form-group"><label>Alamat</label><textarea name="alamat" class="form-control"></textarea></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Simpan</button></div>
   </form>
 </div></div></div>
 <div class="modal fade" id="modalEditCust"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formEditCust" action="">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Edit Pelanggan</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Edit Pelanggan</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Pelanggan</label><input type="text" name="nama_pelanggan" id="editCustNama" class="form-control" required></div>
       <div class="form-group"><label>No. HP</label><input type="text" name="no_hp" id="editCustHp" class="form-control" required></div>
       <div class="form-group"><label>NIK / Jaminan</label><input type="text" name="nik_jaminan" id="editCustNik" class="form-control"></div>
       <div class="form-group"><label>Alamat</label><textarea name="alamat" id="editCustAlamat" class="form-control"></textarea></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Perbarui</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Perbarui</button></div>
   </form>
 </div></div></div>

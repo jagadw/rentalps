@@ -36,7 +36,7 @@
 <div class="modal fade" id="modalUnit"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('units/store') ?>">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Tambah Unit PS</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Tambah Unit PS</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Kode Unit</label><input type="text" name="kode_unit" class="form-control" placeholder="PS5-03" required></div>
       <div class="form-group"><label>Nama Unit</label><input type="text" name="nama_unit" class="form-control" required></div>
@@ -45,13 +45,13 @@
       <div class="form-group"><label>Status</label><select name="status" class="form-control"><option>Tersedia</option><option>Maintenance</option></select></div>
       <div class="form-group"><label>Keterangan</label><textarea name="keterangan" class="form-control"></textarea></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Simpan</button></div>
   </form>
 </div></div></div>
 <div class="modal fade" id="modalEditUnit"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formEditUnit" action="">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Edit Unit PS</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Edit Unit PS</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Kode Unit</label><input type="text" name="kode_unit" id="editUnitKode" class="form-control" required></div>
       <div class="form-group"><label>Nama Unit</label><input type="text" name="nama_unit" id="editUnitNama" class="form-control" required></div>
@@ -60,6 +60,6 @@
       <div class="form-group"><label>Status</label><select name="status" id="editUnitStatus" class="form-control"><option>Tersedia</option><option>Disewa</option><option>Maintenance</option></select></div>
       <div class="form-group"><label>Keterangan</label><textarea name="keterangan" id="editUnitKeterangan" class="form-control"></textarea></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Perbarui</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Perbarui</button></div>
   </form>
 </div></div></div>

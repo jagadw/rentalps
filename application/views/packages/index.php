@@ -35,20 +35,20 @@
 <div class="modal fade" id="modalPkg"><div class="modal-dialog"><div class="modal-content">
   <form method="post" action="<?= site_url('packages/store') ?>">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Tambah Paket Tarif</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Tambah Paket Tarif</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Paket</label><input type="text" name="nama_paket" class="form-control" required></div>
       <div class="form-group"><label>Tipe Konsol</label><select name="tipe_konsol" class="form-control"><option>PS3</option><option>PS4</option><option>PS5</option><option>Semua</option></select></div>
       <div class="form-group"><label>Durasi (Jam)</label><input type="number" name="durasi_jam" class="form-control" required></div>
       <div class="form-group"><label>Harga (Rp)</label><input type="number" name="harga" class="form-control" required></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Simpan</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Simpan</button></div>
   </form>
 </div></div></div>
 <div class="modal fade" id="modalEditPkg"><div class="modal-dialog"><div class="modal-content">
   <form method="post" id="formEditPkg" action="">
     <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
-    <div class="modal-header"><h5 class="modal-title">Edit Paket Tarif</h5></div>
+    <div class="modal-header"><h5 class="modal-title">Edit Paket Tarif</h5><button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>
     <div class="modal-body">
       <div class="form-group"><label>Nama Paket</label><input type="text" name="nama_paket" id="editPkgNama" class="form-control" required></div>
       <div class="form-group"><label>Tipe Konsol</label><select name="tipe_konsol" id="editPkgKonsol" class="form-control"><option>PS3</option><option>PS4</option><option>PS5</option><option>Semua</option></select></div>
@@ -56,6 +56,6 @@
       <div class="form-group"><label>Harga (Rp)</label><input type="number" name="harga" id="editPkgHarga" class="form-control" required></div>
       <div class="form-check"><input type="checkbox" name="is_active" id="editPkgActive" value="1" class="form-check-input"> <label class="form-check-label" for="editPkgActive">Aktif</label></div>
     </div>
-    <div class="modal-footer"><button type="submit" class="btn btn-primary">Perbarui</button></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button><button type="submit" class="btn btn-primary">Perbarui</button></div>
   </form>
 </div></div></div>
