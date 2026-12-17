@@ -1,6 +1,6 @@
-# Joyverse — Sistem Informasi Pendataan Sewa PlayStation
+# Joyverse (Sistem Informasi Pendataan Sewa PlayStation)
 
-Aplikasi web pendataan dan operasional penyewaan konsol PlayStation (PS3, PS4, PS5) berbasis CodeIgniter 3.1.13 dengan kontrol akses RBAC (*Role-Based Access Control*).
+Aplikasi web pendataan dan operasional penyewaan konsol PlayStation (PS3, PS4, PS5) berbasis CodeIgniter 3.1.13 dengan kontrol akses RBAC (Role-Based Access Control).
 
 Fitur utama yang tersedia:
 - Autentikasi dan pembagian hak akses menu per role (Administrator, Kasir / Operator, Pemilik / Pimpinan).
@@ -37,7 +37,7 @@ Fitur utama yang tersedia:
    ```
    Atau letakkan folder project di `htdocs` (jika memakai XAMPP) lalu akses melalui browser.
 
-5. Buka `http://localhost:8000` (beranda publik) atau `http://localhost:8000/index.php/auth` untuk halaman login.
+5. Buka `http://localhost:8000` untuk ke landing page atau `http://localhost:8000/index.php/auth` untuk halaman login.
 
 ## Daftar Akun Uji Coba
 
